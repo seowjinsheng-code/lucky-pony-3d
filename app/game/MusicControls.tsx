@@ -43,7 +43,7 @@ export function MusicControls({ sound }: { sound: Sound }) {
           />
         </label>
         <small>Music dips automatically for the countdown and the finish</small>
-        <a href="/audio/credits.html" target="_blank" rel="noreferrer">
+        <a href="audio/credits.html" target="_blank" rel="noreferrer">
           Music and sound credits ↗
         </a>
       </div>
@@ -117,7 +117,7 @@ export function SoundSettings({
           }}
         />
       </label>
-      <a href="/audio/credits.html" target="_blank" rel="noreferrer">
+      <a href="audio/credits.html" target="_blank" rel="noreferrer">
         Music and sound credits
       </a>
     </div>

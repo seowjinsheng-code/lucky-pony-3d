@@ -4,6 +4,8 @@ A free 3D horse-racing lucky draw for parties, team events and giveaways. Add
 your guests, draw the riders, and let the race pick the winners on the big
 screen.
 
+**Play it:** https://seowjinsheng-code.github.io/lucky-pony-3d/
+
 Everything runs in the browser. There is no server and no account: names,
 photos and results stay on the device that runs the game.
 
@@ -51,8 +53,11 @@ npm run build    # static site in dist/client
 npm test         # run after a build
 ```
 
-`dist/client` is a plain static site. Host it on any static host; it expects to
-be served from the root of its domain.
+`dist/client` is a plain static site. Host it on any static host. It is built
+for the root of a domain; to serve it from a sub-folder (as GitHub Pages
+project sites do), run `node scripts/rebase.mjs /your-folder` after the build.
+The included workflow does this and deploys to GitHub Pages on every push to
+`main`.
 
 Add `?perf` to the address to show a frame-time recorder during a race, which
 helps when a machine struggles.

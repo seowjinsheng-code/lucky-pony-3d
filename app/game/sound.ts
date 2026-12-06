@@ -96,7 +96,7 @@ export class Sound {
       this.master = this.context.createGain();
       this.master.gain.value = this.active ? this.volume : 0;
       this.master.connect(this.context.destination);
-      this.music = new Audio("/audio/life-of-riley.mp3");
+      this.music = new Audio("audio/life-of-riley.mp3");
       this.music.loop = true;
       this.music.preload = "auto";
       this.music.hidden = true;
@@ -112,7 +112,7 @@ export class Sound {
       this.loading = Promise.all(
         (["gallop", "crowd", "horn"] as const).map(async (name) => {
           try {
-            const response = await fetch(`/audio/${name}.mp3`, {
+            const response = await fetch(`audio/${name}.mp3`, {
               signal: AbortSignal.timeout(12000),
             });
             if (!response.ok) throw Error("Audio failed");
