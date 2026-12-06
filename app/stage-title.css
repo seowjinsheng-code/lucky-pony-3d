@@ -1,0 +1,121 @@
+/* Home stage title: an arcade-style game logo over the live 3D scene. */
+:root {
+  --game-face: "Luckiest Guy", Impact, "Arial Black", system-ui, sans-serif;
+  --game-outline: #24104a;
+  --game-outline-deep: #150833;
+  --game-cream: #fffaf0;
+  --game-tag: #e8452f;
+}
+.stage-heading {
+  position: absolute;
+  left: 36px;
+  top: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  pointer-events: none;
+  transform: rotate(-4deg);
+  transform-origin: left top;
+  animation: game-bob 3.2s ease-in-out infinite;
+}
+@keyframes game-bob {
+  50% {
+    transform: rotate(-3deg) translateY(6px);
+  }
+}
+.game-presents {
+  display: inline-flex;
+  padding: 6px 14px;
+  margin-left: 4px;
+  border-radius: 12px;
+  background: var(--game-cream);
+  border: 3px solid var(--game-outline);
+  box-shadow: 0 4px 0 var(--game-outline);
+}
+.game-presents img {
+  display: block;
+  height: clamp(22px, 2.1vw, 34px);
+  width: auto;
+}
+.game-title {
+  position: relative;
+  /* One stacking context for the whole logo: the outline copies (z -1) sit
+     behind every word's gradient face but still above the 3D scene. */
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 10px 0 0;
+  font-family: var(--game-face);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 6vw, 6.6rem);
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+}
+/* "Today" is a tilted burst tag pinned to the corner of the logo. */
+.game-tag {
+  position: absolute;
+  right: -2.9em;
+  top: -0.2em;
+  padding: 0.28em 0.5em 0.14em;
+  border-radius: 0.3em;
+  font-size: 0.3em;
+  line-height: 1;
+  color: var(--game-cream);
+  background: var(--game-tag);
+  border: 3px solid var(--game-outline);
+  box-shadow: 0 4px 0 var(--game-outline);
+  transform: rotate(9deg);
+  z-index: 1;
+}
+.game-word {
+  position: relative;
+  display: block;
+  white-space: nowrap;
+  color: var(--game-cream);
+}
+.game-word.hot {
+  margin-top: 0.04em;
+  font-size: 1.36em;
+}
+/* A copy behind the face carries the fat outline and the 3D drop. */
+.game-word::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: var(--game-outline);
+  -webkit-text-stroke: 0.2em var(--game-outline);
+  text-shadow:
+    0 0.07em 0 var(--game-outline),
+    0 0.12em 0 var(--game-outline-deep),
+    0 0.17em 0 var(--game-outline-deep),
+    0 0.26em 0.2em #0b062466;
+}
+.game-ribbon {
+  position: relative;
+  margin: 0.9em 0 0 10px;
+  padding: 9px 22px 6px;
+  font-family: var(--game-face);
+  font-size: clamp(0.95rem, 1.5vw, 1.6rem);
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--game-cream);
+  background: var(--brand);
+  border: 3px solid var(--game-outline);
+  box-shadow: 0 5px 0 var(--game-outline);
+  border-radius: 8px;
+  transform: rotate(2deg);
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .stage-heading {
+    left: 18px;
+    top: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage-heading {
+    animation: none;
+  }
+}
